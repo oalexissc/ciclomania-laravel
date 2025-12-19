@@ -1,59 +1,89 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Reparaciones – Ciclo Manía
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este proyecto es un sistema web desarrollado en Laravel para la gestión de reparaciones de bicicletas del taller Ciclo Manía.
 
-## About Laravel
+El sistema permite reemplazar el registro manual en libretas, facilitando el control de las reparaciones y evitando la pérdida de información.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Caso de Estudio
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Cliente: Ciclo Manía  
+Usuario: Andrés, técnico y dueño del taller
 
-## Learning Laravel
+### Problema
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+En el taller, las reparaciones se registraban en una libreta física. Esto generaba varios inconvenientes, como confusión sobre a quién pertenecía cada bicicleta, dificultad para ver las reparaciones pendientes y deterioro de la libreta por el uso diario.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Solución
 
-## Laravel Sponsors
+Se desarrolló un sistema web que permite registrar, consultar y actualizar las reparaciones de bicicletas de forma clara y organizada, accesible tanto desde computadora como desde teléfono celular.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Funcionalidades
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- Registro de reparaciones con:
+    - Tipo de bicicleta
+    - Marca
+    - Descripción de la reparación
+    - Nombre del dueño
+    - Teléfono
+- Estados de la reparación:
+    - Esperando
+    - Trabajando
+    - Lista
+    - Recogida
+- Fecha de ingreso automática
+- Edición de información en caso de errores
+- Visualización clara del estado de cada reparación
+- Diseño adaptable a dispositivos móviles
+- Conservación del historial (no se eliminan registros)
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Tecnologías Utilizadas
 
-## Code of Conduct
+- Laravel
+- PHP
+- MySQL
+- Bootstrap
+- Blade
+- Git y GitHub
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Uso del Sistema
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Al ingresar al sistema se muestra el listado de reparaciones.  
+Desde el botón “Nueva reparación” se pueden registrar bicicletas.  
+Cada reparación puede editarse para corregir datos o cambiar su estado.  
+Cuando la bicicleta es retirada, el estado se cambia a “Recogida”, manteniendo el historial.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Decisiones de Diseño
+
+El sistema no implementa autenticación de usuarios, ya que está pensado para uso interno del taller.  
+No se eliminan reparaciones para conservar un registro histórico.  
+La interfaz se diseñó de forma simple para facilitar su uso en el entorno del taller.
+
+---
+
+## Autor
+
+Oscar Alexis  
+GitHub: https://github.com/oalexissc
+
+---
+
+## Capturas
+
+### Base de datos
+![Base de datos](screenshots/bddciclo.png)
+
+### Listado de reparaciones
+![Listado de reparaciones](screenshots/reparaciones.png)
+
+### Edición de reparación
+![Edición de reparación](screenshots/editar.png)

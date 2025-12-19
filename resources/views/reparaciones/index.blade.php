@@ -4,6 +4,13 @@
 
 @section('contenido')
 
+    {{-- Mensaje de éxito --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1>Reparaciones</h1>
         <a href="{{ route('reparaciones.create') }}" class="btn btn-primary">
@@ -46,8 +53,8 @@
                             };
                         @endphp
                         <span class="badge bg-{{ $color }}">
-                        {{ $r->estado }}
-                    </span>
+                                {{ $r->estado }}
+                            </span>
                     </td>
                     <td>{{ $r->created_at->format('d/m/Y H:i') }}</td>
                     <td>
